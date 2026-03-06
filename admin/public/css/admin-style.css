@@ -1,0 +1,387 @@
+/*
+    global styles
+    - set font, background, and smooth scrolling
+    - apply box sizing and reset margins/padding
+*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  background-color: #fff8f0;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* layout */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* sidebar styles */
+.admin-sidebar {
+    width: 260px;
+    background-color: #162d48;
+    color: #f8f8ff;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.admin-logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.admin-logo img {
+    width: 150px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.admin-logo h2 {
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.admin-logo p {
+    font-size: 0.9rem;
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* navigation buttons */
+.admin-nav {
+    margin-top: 10px;
+    flex: 1;
+}
+
+.admin-nav button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: #f8f8ff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-align: left;
+}
+
+.admin-nav button span.icon {
+    font-size: 1.1rem;
+}
+
+.admin-nav button.active {
+    background-color: #ff9f43;
+    color: #162d48;
+    font-weight: 600;
+}
+
+/* main content area */
+.admin-main {
+    flex: 1;
+    padding: 25px 40px;
+}
+
+.admin-topbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.admin-topbar strong {
+    color: #e67e22;
+}
+
+.admin-topbar .logout-link {
+    color: #5e95a1;
+    text-decoration: underline;
+}
+
+/* tabs */
+.admin-tab {
+    display: none;
+}
+
+.admin-tab.active {
+    display: block;
+}
+
+/* section titles */
+h1.section-title {
+    color: #e67e22;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+/* cards */
+.card-box {
+    background: #ffffff;
+    border: 1px solid #ffd6a5;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.card-box h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+/* labels and inputs */
+label {
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="datetime-local"],
+input[type="password"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-top: 4px;
+    margin-bottom: 10px;
+    font-family: inherit;
+}
+
+textarea {
+    resize: none;
+    height: 150px;
+}
+
+/* buttons */
+.btn-primary {
+    background: #e67e22;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* tables */
+table.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+table.admin-table th,
+table.admin-table td {
+    border-bottom: 1px solid #ffd6a5;
+    padding: 10px 12px;
+    vertical-align: middle;
+}
+
+table.admin-table td a,
+table.admin-table td button {
+    margin-right: 8px;
+    text-decoration: none;
+}
+
+table.admin-table th {
+    background: #fffdf8;
+    text-align: left;
+}
+
+/* success and error messages */
+.swal2-html-container {
+    word-break: break-word;
+}
+
+.msg-success {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #d4edda;
+    color: #155724;
+    font-size: 0.9rem;
+}
+
+.msg-error {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #f8d7da;
+    color: #721c24;
+    font-size: 0.9rem;
+}
+
+.account-info p {
+    font-size: 0.95rem;
+    margin: 4px 0;
+}
+
+/* modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+}
+
+.swal2-input {
+    width: 250px !important;
+    margin: 20px auto !important;
+    display: block;
+}
+
+.close {
+    color: #aaa;
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #000;
+}
+
+/* account buttons */
+.account-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* hamburger button */
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #162d48;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.admin-sidebar {
+    transition: transform 0.3s ease-in-out;
+}
+
+.admin-sidebar.mobile-hidden {
+    transform: translateX(-100%);
+}
+
+#sidebarOverlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 100;
+}
+
+.admin-sidebar.mobile-active {
+    transform: translateX(0);
+}
+
+#sidebarOverlay.active {
+    display: block;
+}
+
+/* show hamburger only on mobile */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .admin-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 260px;
+        z-index: 1050;
+        transform: translateX(-100%);
+    }
+    .admin-sidebar.mobile-active {
+        transform: translateX(0);
+    }
+
+    #sidebarOverlay {
+        display: none;
+    }
+
+    #sidebarOverlay.active {
+        display: block;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .admin-main {
+        padding: 15px 20px;
+    }
+}

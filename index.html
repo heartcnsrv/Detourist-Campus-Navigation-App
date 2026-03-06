@@ -1,0 +1,272 @@
+<!--
+  - A responsive navbar with links and mobile hamburger menu
+  - A home section with search fields, route buttons, and interactive map canvases
+  - Announcements displayed as cards with modal expansion
+  - An about section describing the system
+  - A footer with social and contact information
+  - Additional popup UI for room details
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Detourist - Campus Navigation System" />
+  <title>Detourist Navigation</title>
+
+  <link rel="stylesheet" href="client/css/style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+
+<body>
+  <nav class="navbar" id="navbar">
+    <a class="navbar-left" href="#home">
+      <img src="admin/public/assets/icons/logoD.png" alt="Detourist logo" class="navbar-logo" />
+      <div class="navbar-title">
+        <h1>Detourist</h1>
+        <p>Campus Navigation</p>
+      </div>
+    </a>
+
+    <div class="navbar-center" aria-label="Main Navigation" id="nav-menu">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#announcements">Announcements</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="navbar-right">
+      <a href="http://localhost:3000/login" class="btn-login">Login</a>
+
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <section id="home">
+      <div class="destination-details">
+        <div class="room-info">
+          <h2>Maryheights Bakakeng</h2>
+          <div class="room-img-wrapper">
+            <img src="admin/public/assets/backgrounds/maryheights-campus.jpg" alt="Room preview" width="960px"
+              height="595px" />
+          </div>
+        </div>
+
+        <div class="text-fields">
+          <div class="search-container">
+            <input type="text" class="search" id="source-room" placeholder="Current Location (Route Source)" />
+            <div id="sourceResults" class="autocomplete-results"></div>
+          </div>
+
+          <div class="routing-form">
+            <div class="search-container">
+              <input type="text" class="search" id="destination-room" placeholder="Destination" />
+              <div id="destinationResults" class="autocomplete-results"></div>
+            </div>
+          </div>
+
+          <div class="route-button">
+            <button id="norm-route">Route</button>
+            <button id="er-route">⚠︎ Emergency Route</button>
+          </div>
+        </div>
+
+        <div class="current-location-details">
+          <img src="admin/public/assets/icons/location.png" alt="location">
+          <div id="details">
+            <p id="loc-header">Current Floor: <span id="loc-info"><span id="floor-number">5</span>th Floor</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-wrapper" id="mapWrapper">
+        <div class="campus-map" id="campusMap">
+          <img src="admin/public/assets/floors/floor5.png" alt="Campus map" class="map-img" id="floor-image"
+            draggable="false" />
+          <canvas width="838px" height="458px" id="map-line-canvas"></canvas>
+          <canvas width="838px" height="458px" id="map-text-canvas"></canvas>
+        </div>
+
+        <div class="map-buttons">
+          <div class="upper-buttons">
+            <button id="darkMode">☼</button>
+          </div>
+          <div class="middle-buttons">
+            <button id="zoomIn">+</button>
+            <button id="zoomOut">-</button>
+          </div>
+          <div class="lower-buttons">
+            <button id="upFloor">^</button>
+            <button id="downFloor">^</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main id="main-content">
+    <section class="announcements-section" id="announcements">
+      <h2>Announcements</h2>
+
+      <div class="announcement-list" id="announcementList">
+        <article class="announcement-card" data-title="Campus Maintenance Notice"
+          data-body="Power will be temporarily interrupted on October 26, from 8AM to 10AM for scheduled maintenance. Please save your work before this time.">
+          <h3>Campus Maintenance Notice</h3>
+          <p>Power will be temporarily interrupted...</p>
+        </article>
+
+        <article class="announcement-card" data-title="Safety Drill"
+          data-body="There will be a campus-wide safety drill on October 30. Please follow evacuation signs and cooperate with campus personnel.">
+          <h3>Safety Drill</h3>
+          <p>There will be a campus-wide safety drill...</p>
+        </article>
+
+        <article class="announcement-card" data-title="New Cafeteria Menu"
+          data-body="The cafeteria introduces new healthy meal options starting next week! Visit the canteen to check out the full menu.">
+          <h3>New Cafeteria Menu</h3>
+          <p>The cafeteria introduces new healthy meal options...</p>
+        </article>
+
+        <article class="announcement-card" data-title="Library Schedule Update"
+          data-body="The library will now open from 7AM to 9PM daily. This adjustment aims to accommodate more students.">
+          <h3>Library Schedule Update</h3>
+          <p>The library will now open from 7AM to 9PM...</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="modal" id="announcement-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+      aria-describedby="modal-body">
+      <div class="modal-content">
+        <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+        <h3 id="modal-title"></h3>
+        <p id="modal-body"></p>
+      </div>
+    </div>
+
+    <section class="about-section" id="about">
+      <div class="about-container">
+        <figure class="about-image">
+          <img src="admin/public/assets/icons/logoD.png" alt="Detourist application preview" />
+        </figure>
+        <div class="about-info">
+          <h2>About</h2>
+          <p>
+            Detourist is a campus navigation system designed to help students
+            locate rooms, view campus layouts, and navigate safely during
+            emergencies. It provides real-time alerts, interactive maps, and
+            emergency routing options managed by administrators.
+            <br /><br />
+            Our mission is to enhance campus safety and accessibility through
+            innovative technology, ensuring that students can navigate their
+            campus with confidence and ease.
+            <br /><br />
+            Join us in making campus navigation safer and more efficient for
+            everyone!
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <img src="admin/public/assets/icons/logo-transparent.png" alt="Logo">
+        </div>
+        <div class="brand-text">
+          <h2>Detourist</h2>
+          <p>Campus Navigation</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://instagram.com/detouristph" target="_blank" class="contact-item">
+          <i class="fab fa-instagram"></i>
+          <div>
+            <h3>Instagram</h3>
+            <p>@detouristph</p>
+          </div>
+        </a>
+
+        <a href="https://facebook.com/detouristph" target="_blank" class="contact-item">
+          <i class="fab fa-facebook-f"></i>
+          <div>
+            <h3>Facebook</h3>
+            <p>@detouristph</p>
+          </div>
+        </a>
+
+        <a href="https://twitter.com/detouristph" target="_blank" class="contact-item">
+          <i class="fab fa-x-twitter"></i>
+          <div>
+            <h3>Twitter</h3>
+            <p>@detouristph</p>
+          </div>
+        </a>
+
+        <a href="mailto:detourist@email.com" class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <h3>Email</h3>
+            <p>detourist@email.com</p>
+          </div>
+        </a>
+
+        <a href="tel:+639123456789" class="contact-item">
+          <i class="fas fa-phone"></i>
+          <div>
+            <h3>Contact</h3>
+            <p>+63 912 345 6789</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Detourist | Campus Navigation System</p>
+    </div>
+  </footer>
+
+  <script src="client/js/mapFunctions.js" defer></script>
+  <script src="client/js/announcements.js" defer></script>
+  <script src="client/js/mobileNavigation.js" defer></script>
+  <script src="client/js/mapButtons.js" defer></script>
+  <script src="client/js/search.js" defer></script>
+
+  <div id="map-popup" class="map-popup" style="display: none;">
+    <button id="popup-close" class="popup-close">&times;</button>
+
+    <div class="popup-img-container">
+      <img id="popup-img" src="admin/public/assets/backgrounds/maryheights-campus.jpg" alt="Room Image">
+    </div>
+
+    <div class="popup-content">
+      <h3 id="popup-title">Room Name</h3>
+      <p id="popup-desc">Building Info</p>
+
+      <div class="popup-actions">
+        <button id="btn-set-source">Start Here</button>
+        <button id="btn-set-dest">Go Here</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
